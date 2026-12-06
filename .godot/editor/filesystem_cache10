@@ -1,0 +1,6 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796446146
+bottle.gd::GDScript::3824278897328371909::1796446136::0::1::::<>MeshInstance3D<><>0<>1<><>::
+bottle_fill.gdshader::Shader::257691746433423780::1796444625::0::1::::<><><>0<>0<><>::
+icon.svg::CompressedTexture2D::7779544408140596500::1796442694::1796442704::1::::<><><>0<>0<>fd3b85eaab310b4fa12d63e7911cbf66<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+main.tscn::PackedScene::3647358019155263811::1796446136::0::1::::<><><>0<>0<><>::uid://dw3e7dmwrryi::::res://bottle_fill.gdshader<>uid://buqrkx2foxwdp::::res://bottle.gd

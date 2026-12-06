@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://br72pop3a7l0f"]
+
+[ext_resource type="Shader" uid="uid://dw3e7dmwrryi" path="res://bottle_fill.gdshader" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://buqrkx2foxwdp" path="res://bottle.gd" id="2_0xm2m"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jqsjm"]
+radius = 0.21386719
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4ds6"]
+render_priority = 0
+shader = ExtResource("1_ig7tw")
+shader_parameter/scale = Vector2(1, 2)
+shader_parameter/fill_amount = 0.499999988824
+
+[node name="Main" type="Node3D" unique_id=776278088]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=296326932]
+transform = Transform3D(1.0000002, 0, 0, 0, 1.0000005, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+instance_shader_parameters/coeff = Vector2(-0.028647855, 2.8e-44)
+mesh = SubResource("CapsuleMesh_jqsjm")
+surface_material_override/0 = SubResource("ShaderMaterial_u4ds6")
+script = ExtResource("2_0xm2m")
