@@ -54,7 +54,7 @@ bump_strength = 2.0
 [resource]
 render_priority = 0
 shader = ExtResource("1_5jmg8")
-shader_parameter/color = Color(0.08886158, 0.21920547, 0.16707233, 1)
+shader_parameter/color = Color(0, 0.22, 0.13199998, 1)
 shader_parameter/grunge_color = Color(0.16492, 0.21, 0.1512, 1)
 shader_parameter/alpha = 0.5999999865888
 shader_parameter/fresnel_size = 0.60000000894072

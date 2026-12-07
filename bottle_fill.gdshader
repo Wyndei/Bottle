@@ -11,7 +11,7 @@ uniform sampler2D bubbles_texture;
 
 instance uniform vec2 coeff;
 
-uniform vec2 scale;
+uniform vec2 scale = vec2(1.0);
 uniform float fill_amount : hint_range(0.0, 1.0, 0.01) = 0.5;
 varying vec3 pos;
 varying float rot_scale;
@@ -32,7 +32,7 @@ void fragment() {
 	wave_value = wave_value;
 	
 	float wave = 0.05 * (length(coeff) * wave_value) + dot(pos.xz, coeff);
-	float liquid_line = ((fill_amount*scale.y)-1.0 + (wave - wave/2.0)) * rot_scale;
+	float liquid_line = (((fill_amount-0.5)) + (wave - wave/2.0)) * rot_scale;
 	if (pos.y > liquid_line){discard;}
 	
 	if (!FRONT_FACING){

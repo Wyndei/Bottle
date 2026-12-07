@@ -21,7 +21,7 @@ func _ready() -> void:
 	coeff = Vector2.ZERO
 
 func _process(delta: float) -> void:
-	global_rotation.x += delta * 5.0
+	#global_rotation.x += delta * 5.0
 	
 	pos = global_position 
 	rot = global_rotation

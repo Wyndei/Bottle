@@ -35,5 +35,5 @@ shader_parameter/color = Color(0.6316454, 0.13971692, 0.36330724, 1)
 shader_parameter/foam_color = Color(0, 0, 0, 1)
 shader_parameter/wave_noise_a = SubResource("NoiseTexture2D_5jmg8")
 shader_parameter/wave_noise_b = SubResource("NoiseTexture2D_i0bub")
-shader_parameter/scale = Vector2(1, 2)
-shader_parameter/fill_amount = 0.51999998837696
+shader_parameter/scale = Vector2(0.15, 0.45)
+shader_parameter/fill_amount = 0.6999999843536
