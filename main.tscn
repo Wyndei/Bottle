@@ -9,16 +9,16 @@
 [node name="Main" type="Node3D" unique_id=776278088]
 
 [node name="Bottle" type="MeshInstance3D" parent="." unique_id=296326932]
-transform = Transform3D(0.9997419, -0.022749364, 0, 0.022752821, 0.9995872, 0, 0, 0, 0.99984694, 0.0051220953, 0, 0)
+transform = Transform3D(0.99999964, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
 cast_shadow = 0
-instance_shader_parameters/coeff = Vector2(-0.0043561016, -4.3e-44)
+instance_shader_parameters/coeff = Vector2(0.012487159, 0.09896583)
 mesh = ExtResource("1_h2yge")
 surface_material_override/0 = ExtResource("2_lquwl")
 surface_material_override/1 = ExtResource("2_1bvp3")
 script = ExtResource("2_0xm2m")
 damping = 2.0
-spring_constant = 100.0
-reaction = 2.0
+spring_constant = 200.0
+reaction = 4.0
 
 [node name="Env" type="Node3D" parent="." unique_id=1834234513]
 

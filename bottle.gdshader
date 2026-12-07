@@ -9,7 +9,7 @@ uniform float alpha : hint_range(0.0, 1.0, 0.01) = 0.1;
 uniform float fresnel_size : hint_range(0.0, 10.0, 0.1) = 0.1;
 uniform float fresnel_strength : hint_range(0.0, 10.0, 0.1) = 0.1;
 
-uniform float roughness : hint_range(0.0, 1.0, 0.01) = 0.1;
+uniform float roughness : hint_range(0.0, 1.0, 0.001) = 0.1;
 uniform float specular_intensity : hint_range(0.0, 100.0, 0.1) = 0.1;
 
 uniform sampler2D grunge_noise_a : filter_linear_mipmap;
@@ -34,10 +34,10 @@ void fragment() {
 	vec3 final_color = mix(color,grunge_color,grunge_val);
 	//final_color += vec3(fresnel_value);
 	
-	float final_alpha = clamp(mix(alpha,1.0,grunge_val), 0.0, 1.0);
+	float final_alpha = clamp(mix(alpha,alpha+0.3,grunge_val), 0.0, 1.0);
 	
-	ALBEDO = color;
-	ALPHA = alpha;
+	ALBEDO = final_color;
+	ALPHA = final_alpha;
 	
 	NORMAL_MAP = normal_map;
 }
