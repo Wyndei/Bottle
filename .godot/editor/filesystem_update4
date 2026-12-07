@@ -1,3 +1,7 @@
 res://main.tscn
 res://bottle_fill.gdshader
+res://bottle_liquid.tres
+res://bottle.gdshader
+res://bottle.tres
+res://Environments/Def_Environment.tres
 res://bottle.gd

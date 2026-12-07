@@ -1,23 +1,30 @@
 [gd_scene format=3 uid="uid://br72pop3a7l0f"]
 
-[ext_resource type="Shader" uid="uid://dw3e7dmwrryi" path="res://bottle_fill.gdshader" id="1_ig7tw"]
-[ext_resource type="Script" uid="uid://buqrkx2foxwdp" path="res://bottle.gd" id="2_0xm2m"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jqsjm"]
-radius = 0.21386719
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_u4ds6"]
-render_priority = 0
-shader = ExtResource("1_ig7tw")
-shader_parameter/scale = Vector2(1, 2)
-shader_parameter/fill_amount = 0.499999988824
+[ext_resource type="ArrayMesh" uid="uid://dy23tigm1jwud" path="res://bottle.obj" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://b1rkqr7umojhj" path="res://bottle.gd" id="2_0xm2m"]
+[ext_resource type="Material" uid="uid://dw1q7dnvq0epw" path="res://bottle_liquid.tres" id="2_1bvp3"]
+[ext_resource type="Material" uid="uid://dd3iybs4h63iy" path="res://bottle.tres" id="2_lquwl"]
+[ext_resource type="Environment" uid="uid://cavwmwx35rx3q" path="res://Environments/Def_Environment.tres" id="5_lquwl"]
 
 [node name="Main" type="Node3D" unique_id=776278088]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=296326932]
-transform = Transform3D(1.0000002, 0, 0, 0, 1.0000005, 0, 0, 0, 1, 0, 0, 0)
+[node name="Bottle" type="MeshInstance3D" parent="." unique_id=296326932]
+transform = Transform3D(1.0000011, 0, 0, 0, 0.98635626, 0.16368978, 0, -0.16368978, 0.98635626, 0, 0, 0)
 cast_shadow = 0
-instance_shader_parameters/coeff = Vector2(-0.028647855, 2.8e-44)
-mesh = SubResource("CapsuleMesh_jqsjm")
-surface_material_override/0 = SubResource("ShaderMaterial_u4ds6")
+instance_shader_parameters/coeff = Vector2(-3.1e-44, -0.016605409)
+mesh = ExtResource("1_h2yge")
+surface_material_override/0 = ExtResource("2_lquwl")
+surface_material_override/1 = ExtResource("2_1bvp3")
 script = ExtResource("2_0xm2m")
+damping = 2.0
+spring_constant = 100.0
+reaction = 2.0
+
+[node name="Env" type="Node3D" parent="." unique_id=1834234513]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=571715732]
+transform = Transform3D(0.9268526, -0.23842685, 0.2899947, 0, 0.77244276, 0.6350844, -0.37542546, -0.5886296, 0.7159406, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=874116386]
+environment = ExtResource("5_lquwl")

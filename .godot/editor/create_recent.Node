@@ -1,2 +1,4 @@
-DirectionalLight3D
 MeshInstance3D
+WorldEnvironment
+DirectionalLight3D
+Node3D

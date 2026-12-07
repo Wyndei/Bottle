@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dw1q7dnvq0epw"]
+
+[ext_resource type="Shader" uid="uid://dw3e7dmwrryi" path="res://bottle_fill.gdshader" id="1_wr645"]
+
+[sub_resource type="Gradient" id="Gradient_v5536"]
+offsets = PackedFloat32Array(0.4864865, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nw7o8"]
+noise_type = 2
+frequency = 0.045
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5jmg8"]
+noise = SubResource("FastNoiseLite_nw7o8")
+color_ramp = SubResource("Gradient_v5536")
+seamless = true
+invert = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="Gradient" id="Gradient_7mycd"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lquwl"]
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i0bub"]
+noise = SubResource("FastNoiseLite_lquwl")
+color_ramp = SubResource("Gradient_7mycd")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wr645")
+shader_parameter/color = Color(0.6316454, 0.13971692, 0.36330724, 1)
+shader_parameter/foam_color = Color(0, 0, 0, 1)
+shader_parameter/wave_noise_a = SubResource("NoiseTexture2D_5jmg8")
+shader_parameter/wave_noise_b = SubResource("NoiseTexture2D_i0bub")
+shader_parameter/scale = Vector2(1, 2)
+shader_parameter/fill_amount = 0.51999998837696
