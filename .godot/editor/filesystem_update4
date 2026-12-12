@@ -4,3 +4,10 @@ res://bottle_liquid.tres
 res://bottle.gdshader
 res://bottle.tres
 res://Environments/Def_Environment.tres
+res://beer_mat.tres
+res://wine_mat.tres
+res://materials/beer_mat.tres
+res://Materials/beer_mat.tres
+res://materials/wine_mat.tres
+res://Materials/wine_mat.tres
+res://Scenes/main.tscn

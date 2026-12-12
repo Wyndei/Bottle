@@ -16,9 +16,14 @@ uniform sampler2D wave_noise_b;
 
 group_uniforms foam;
 uniform sampler2D foam_texture;
+uniform float foam_amount : hint_range(0.01, 1.0, 0.1) = 1.0;
+
 uniform float foam_height : hint_range(0.0, 100.0, 0.1) = 50.0;
-uniform float foam_cutoff : hint_range(0.01, 1.0, 0.01) = 0.1;
 uniform float radius = 0.125;
+uniform float border_width : hint_range(0.01, 1.0, 0.01) = 0.14;
+uniform float ring_fall_off : hint_range(0.01, 10.0, 0.1) = 4.0;
+uniform float foam_fall_off : hint_range(0.01, 1.0, 0.01) = 0.1;
+
 
 group_uniforms bubbles;
 uniform sampler2D bubbles_texture;
@@ -70,13 +75,13 @@ void fragment() {
 	float foam_side  = texture(foam_texture,vec2(w_uv.zy*0.5)).r;
 	float foam_value = mix(foam_front,foam_side,clamp(round(abs(world_normal.x)),0.0,1.0));
 	float foam_mask = clamp(-(((liquid_line-pos.y)*foam_height)-0.5-foam_value*0.1),0.0,1.0);
-	foam_mask = pow(foam_mask,foam_cutoff);
+	foam_mask = pow(foam_mask,foam_fall_off);
+	foam_mask = clamp(foam_mask,0.0,1.0);
 	vec3 foam_mix = mix(foam_color_b, foam_color_a, foam_value);
 	
 	//foam_value += length(coeff);
 	
 	vec3 fluid_foam = mix(fluid_color,foam_mix,foam_mask);
-	
 	
 	float bubbles_front = texture(bubbles_texture,vec2(w_uv.x,w_uv.y - TIME*2.0)).r;
 	float bubbles_side  = texture(bubbles_texture,vec2(w_uv.z,w_uv.y - TIME*2.0)).r;
@@ -100,16 +105,14 @@ void fragment() {
 		vec3 local_hit = inverse(mat3(MODEL_MATRIX)) * hit;
 		float radial_dist = length(local_hit.xz);
 		
-		float border_width = 0.14; // Adjust thickness of the foam ring
 		float foam_mask_inside = smoothstep(radius - border_width, radius, radial_dist);
-		foam_mask_inside = clamp(pow(foam_mask_inside*2.5,4.0),0.0,1.0);
+		foam_mask_inside = clamp(pow(foam_mask_inside * 2.5,ring_fall_off),0.0,1.0);
 		
 		vec2 forward_xz = normalize(MODEL_MATRIX[2].xz + vec2(0.0001));
 		mat2 yaw_rot = mat2(vec2(forward_xz.y, -forward_xz.x), forward_xz);
 		vec2 flat_uv_pos = yaw_rot * hit.xz;
 		vec2 inside_uv = (flat_uv_pos / (2.0 * radius)) + vec2(0.5);
 		
-		//float foam_mask_inside = clamp(length(shifted_hit) / radius * 2.0, 0.0, 1.0);
 		float foam_value_inside = texture(foam_texture, inside_uv).r;
 		vec3 foam_mix = mix(foam_color_b, foam_color_a, foam_value_inside);
 		vec3 foam_fluid_mix = mix(fluid_color,foam_mix,foam_mask_inside);

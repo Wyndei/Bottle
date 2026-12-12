@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dw1q7dnvq0epw"]
 
-[ext_resource type="Shader" uid="uid://dw3e7dmwrryi" path="res://bottle_fill.gdshader" id="1_wr645"]
+[ext_resource type="Shader" uid="uid://dw3e7dmwrryi" path="res://Bottle/bottle_fill.gdshader" id="1_wr645"]
 
 [sub_resource type="Gradient" id="Gradient_272bh"]
 offsets = PackedFloat32Array(0.8310811, 0.9594595)
@@ -76,9 +76,12 @@ shader_parameter/foam_color_b = Color(0.97947997, 0.47956657, 0.53669226, 1)
 shader_parameter/wave_noise_a = SubResource("NoiseTexture2D_5jmg8")
 shader_parameter/wave_noise_b = SubResource("NoiseTexture2D_i0bub")
 shader_parameter/foam_texture = SubResource("NoiseTexture2D_272bh")
+shader_parameter/foam_amount = 1.0
 shader_parameter/foam_height = 51.5000007674118
-shader_parameter/foam_cutoff = 0.9999999776480001
 shader_parameter/radius = 0.125
+shader_parameter/border_width = 0.13999999687072
+shader_parameter/ring_fall_off = 4.0
+shader_parameter/foam_fall_off = 0.9999999776480001
 shader_parameter/bubbles_texture = SubResource("NoiseTexture2D_lquwl")
 shader_parameter/roughness = 0.1
 shader_parameter/specular_intensity = 5.30000007897636

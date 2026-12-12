@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dd3iybs4h63iy"]
 
-[ext_resource type="Shader" uid="uid://mekk35oqv5uc" path="res://bottle.gdshader" id="1_5jmg8"]
+[ext_resource type="Shader" uid="uid://mekk35oqv5uc" path="res://Bottle/bottle.gdshader" id="1_5jmg8"]
 
 [sub_resource type="Gradient" id="Gradient_4c57u"]
 offsets = PackedFloat32Array(0.027027028, 0.7432432)
