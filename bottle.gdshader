@@ -36,8 +36,8 @@ void fragment() {
 	
 	float final_alpha = clamp(mix(alpha,alpha+0.3,grunge_val), 0.0, 1.0);
 	
-	ALBEDO = final_color;
-	ALPHA = final_alpha;
+	ALBEDO = color;
+	ALPHA = alpha;
 	
 	NORMAL_MAP = normal_map;
 }

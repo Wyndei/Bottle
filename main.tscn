@@ -9,9 +9,10 @@
 [node name="Main" type="Node3D" unique_id=776278088]
 
 [node name="Bottle" type="MeshInstance3D" parent="." unique_id=296326932]
-transform = Transform3D(0.99999964, 0, 0, 0, 1, 0, 0, 0, 1.0000002, 0, 0, 0)
+transform = Transform3D(0.99999976, 0, 0, 0, 1.0000001, 0, 0, 0, 1, 0, 0, 0)
 cast_shadow = 0
-instance_shader_parameters/coeff = Vector2(0.012487159, 0.09896583)
+instance_shader_parameters/accel = Vector2(0, 0)
+instance_shader_parameters/coeff = Vector2(-0.0136866495, -8.4e-44)
 mesh = ExtResource("1_h2yge")
 surface_material_override/0 = ExtResource("2_lquwl")
 surface_material_override/1 = ExtResource("2_1bvp3")
@@ -23,7 +24,7 @@ reaction = 4.0
 [node name="Env" type="Node3D" parent="." unique_id=1834234513]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Env" unique_id=571715732]
-transform = Transform3D(0.9268526, -0.23842685, 0.2899947, 0, 0.77244276, 0.6350844, -0.37542546, -0.5886296, 0.7159406, 0, 0, 0)
+transform = Transform3D(0.92685264, -0.23842697, 0.2899947, 0.07545741, 0.8749889, 0.47822624, -0.3677643, -0.42136323, 0.8289771, 0, 0, 0)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=874116386]

@@ -46,7 +46,9 @@ func _process(delta: float) -> void:
 			2 * coeff_old - coeff_old_old - delta * damping * (coeff_old - coeff_old_old)
 	
 	
+	set_instance_shader_parameter("accel", accel)
 	set_instance_shader_parameter("coeff", coeff)
+	
 	
 	
 	
