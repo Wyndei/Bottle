@@ -58,12 +58,12 @@ void vertex() {
 }
 
 void fragment() {
-	float wave_value = (texture(wave_noise_a,pos.xz+TIME*0.1).r * 3.0) * 
+	float wave_value = (texture(wave_noise_a,pos.xz+TIME*0.1).r * 1.0) * 
 					   (texture(wave_noise_b,pos.xz+TIME*0.1).r * 1.0);
 	wave_value = clamp((wave_value-0.5)*2.0,0.0,1.0);
 	
 	wave_value = wave_value * length(coeff);
-	//wave_value = 0.0;
+	
 	float wave = 0.05 * (length(coeff) * wave_value) + dot(pos.xz, coeff);
 	float fill_line = (fill_amount-0.5) * rot_scale;
 	float liquid_line = fill_line + (wave - wave/2.0) * rot_scale;
@@ -99,14 +99,15 @@ void fragment() {
 		vec3 rel_vert = world_vert - NODE_POSITION_WORLD;
 		vec3 ray_dir = rel_vert - cam_pos;
 		
-		float dist = (liquid_line - cam_pos.y) / ray_dir.y;
+		float safe_ray_dir_y = (abs(ray_dir.y) < 0.001) ? (ray_dir.y < 0.0 ? -0.001 : 0.001) : ray_dir.y;
+		float dist = (liquid_line - cam_pos.y) / safe_ray_dir_y;
 		vec3 hit = cam_pos + dist * ray_dir;
 		
 		vec3 local_hit = inverse(mat3(MODEL_MATRIX)) * hit;
 		float radial_dist = length(local_hit.xz);
 		
 		float foam_mask_inside = smoothstep(radius - border_width, radius, radial_dist);
-		foam_mask_inside = clamp(pow(foam_mask_inside * 2.5,ring_fall_off),0.0,1.0);
+		foam_mask_inside = clamp(pow(foam_mask_inside * 2.5, ring_fall_off),0.0,1.0);
 		
 		vec2 forward_xz = normalize(MODEL_MATRIX[2].xz + vec2(0.0001));
 		mat2 yaw_rot = mat2(vec2(forward_xz.y, -forward_xz.x), forward_xz);
