@@ -4,3 +4,7 @@ res://Bottle/bottle.tres
 res://Bottle/bottle_fill.gdshader
 res://Materials/wine_mat.tres
 res://Environments/Def_Environment.tres
+res://Bottle/stylized_fill.gdshader
+res://Materials/stylized_bottle.tres
+res://Materials/beer_mat.tres
+res://Materials/green_bottle.tres

@@ -1,13 +1,14 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://dd3iybs4h63iy"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cb8yhsngddo2k"]
 
-[ext_resource type="Shader" uid="uid://mekk35oqv5uc" path="res://Bottle/bottle.gdshader" id="1_5jmg8"]
+[ext_resource type="Shader" uid="uid://mekk35oqv5uc" path="res://Bottle/bottle.gdshader" id="1_e6na3"]
 
 [sub_resource type="Gradient" id="Gradient_4c57u"]
-offsets = PackedFloat32Array(0.027027028, 0.7432432)
+offsets = PackedFloat32Array(0.45918366, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4c57u"]
+seed = 16
 frequency = 0.0098
-fractal_octaves = 4
+fractal_octaves = 10
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5vw27"]
 width = 256
@@ -35,7 +36,7 @@ color_ramp = SubResource("Gradient_4c57u")
 seamless = true
 as_normal_map = true
 seamless_blend_skirt = 1.0
-bump_strength = 0.5
+bump_strength = 4.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i0bub"]
 seed = 1
@@ -49,18 +50,20 @@ color_ramp = SubResource("Gradient_4c57u")
 seamless = true
 as_normal_map = true
 seamless_blend_skirt = 1.0
-bump_strength = 2.0
+bump_strength = 4.0
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_5jmg8")
-shader_parameter/color = Color(0.36878082, 0.04133509, 0.12879065, 1)
-shader_parameter/grunge_color = Color(0.44169188, 0.573531, 0.5481225, 1)
-shader_parameter/alpha = 0.58999998681232
-shader_parameter/fresnel_size = 0.60000000894072
-shader_parameter/fresnel_strength = 0.30000000447036
-shader_parameter/roughness = 0.0050000002375
-shader_parameter/specular_intensity = 79.0000011771948
+shader = ExtResource("1_e6na3")
+shader_parameter/color = Color(0.13690686, 0.29126573, 0.13269708, 1)
+shader_parameter/grunge_color = Color(0.58, 0.51426667, 0.348, 1)
+shader_parameter/fresnel_color = Color(0.3710591, 0.7091775, 0.36235237, 1)
+shader_parameter/alpha = 0.5999999865888
+shader_parameter/fresnel_size = 1.40000002086168
+shader_parameter/fresnel_intensity = 0.1
+shader_parameter/fresnel_strength = 3.0000000447036
+shader_parameter/roughness = 0.0250000011875
+shader_parameter/specular_intensity = 8.90000013262068
 shader_parameter/grunge_noise_a = SubResource("NoiseTexture2D_5vw27")
 shader_parameter/grunge_noise_b = SubResource("NoiseTexture2D_kek77")
 shader_parameter/normal_noise_a = SubResource("NoiseTexture2D_4c57u")

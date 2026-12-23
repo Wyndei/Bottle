@@ -8,7 +8,7 @@ offsets = PackedFloat32Array(0.8310811, 0.9594595)
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_7mycd"]
 noise_type = 2
 seed = 57
-frequency = 0.0178
+frequency = 0.0768
 fractal_type = 0
 fractal_octaves = 1
 cellular_jitter = 0.5
@@ -19,6 +19,35 @@ noise = SubResource("FastNoiseLite_7mycd")
 color_ramp = SubResource("Gradient_272bh")
 seamless = true
 invert = true
+
+[sub_resource type="Gradient" id="Gradient_344ge"]
+offsets = PackedFloat32Array(0.56122446, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d1ilt"]
+frequency = 0.0167
+fractal_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_344ge"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_d1ilt")
+color_ramp = SubResource("Gradient_344ge")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="Gradient" id="Gradient_ynf5e"]
+offsets = PackedFloat32Array(0.3265306, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hptm8"]
+frequency = 0.0322
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ynf5e"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_hptm8")
+color_ramp = SubResource("Gradient_ynf5e")
+seamless = true
+seamless_blend_skirt = 1.0
 
 [sub_resource type="Gradient" id="Gradient_kek77"]
 
@@ -39,7 +68,7 @@ seamless_blend_skirt = 1.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_nw7o8"]
 noise_type = 2
-frequency = 0.0728
+frequency = 0.1406
 fractal_type = 0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5jmg8"]
@@ -54,6 +83,7 @@ seamless_blend_skirt = 1.0
 [sub_resource type="Gradient" id="Gradient_7mycd"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lquwl"]
+seed = 10
 frequency = 0.04
 fractal_octaves = 4
 
@@ -68,22 +98,27 @@ seamless_blend_skirt = 1.0
 [resource]
 render_priority = 0
 shader = ExtResource("1_wr645")
-shader_parameter/scale = Vector2(0.11, 0.45)
-shader_parameter/fill_amount = 0.3999999910592
-shader_parameter/fluid_color = Color(0.48, 0.06719999, 0.17727987, 1)
-shader_parameter/foam_color_a = Color(0.9935991, 0.6421794, 0.6705074, 1)
-shader_parameter/foam_color_b = Color(0.97947997, 0.47956657, 0.53669226, 1)
+shader_parameter/scale = Vector2(0.25, 0.45)
+shader_parameter/fill_amount = 0.53999998792992
+shader_parameter/fluid_color = Color(0.2524678, 0.019145282, 0.07834538, 1)
+shader_parameter/foam_color_a = Color(0.67, 0.27470002, 0.3405835, 1)
+shader_parameter/foam_color_b = Color(0.5582907, 0.18284518, 0.2365494, 1)
+shader_parameter/sss_color = Color(0, 0, 0, 1)
+shader_parameter/background_color = Color(0, 0.5310773, 0.9354747, 1)
 shader_parameter/wave_noise_a = SubResource("NoiseTexture2D_5jmg8")
 shader_parameter/wave_noise_b = SubResource("NoiseTexture2D_i0bub")
 shader_parameter/foam_texture = SubResource("NoiseTexture2D_272bh")
-shader_parameter/foam_amount = 1.0
-shader_parameter/foam_height = 51.5000007674118
-shader_parameter/radius = 0.125
-shader_parameter/border_width = 0.13999999687072
-shader_parameter/ring_fall_off = 4.0
-shader_parameter/foam_fall_off = 0.999999977648
+shader_parameter/foam_dissolve_mask_a = SubResource("NoiseTexture2D_344ge")
+shader_parameter/foam_dissolve_mask_b = SubResource("NoiseTexture2D_ynf5e")
+shader_parameter/foam_amount = 0.7100000102073201
+shader_parameter/top_max = 0.51000000722708
+shader_parameter/foam_height = 22.40000033378688
+shader_parameter/radius = 0.08
+shader_parameter/border_width = 0.12999999709423998
+shader_parameter/ring_fall_off = 0.00999999977648
+shader_parameter/foam_fall_off = 1.0
 shader_parameter/bubbles_texture = SubResource("NoiseTexture2D_lquwl")
-shader_parameter/roughness = 0.1
-shader_parameter/specular_intensity = 5.30000007897636
-shader_parameter/rim_intensity = 3.0000000447036
-shader_parameter/rim_amount = 0.1999999955296
+shader_parameter/roughness = 0.00999999977648
+shader_parameter/specular_intensity = 12.0000001788144
+shader_parameter/rim_intensity = 6.70000009983804
+shader_parameter/rim_amount = 0.0

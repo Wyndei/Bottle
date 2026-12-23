@@ -17,6 +17,8 @@ var coeff : Vector2 = Vector2.ZERO
 var coeff_old : Vector2 = Vector2.ZERO
 var coeff_old_old : Vector2 = Vector2.ZERO
 
+var disturbance : float = 0.0;
+
 func _ready() -> void:
 	coeff = Vector2.ZERO
 
@@ -39,6 +41,10 @@ func _process(delta: float) -> void:
 	rot_old = rot
 	
 	var accel : Vector2 = Vector2(pos_accel.x + rot_accel.z, pos_accel.z + rot_accel.x)
+	disturbance += accel.length() * 0.001;
+	disturbance = clamp(disturbance,0.0,1.0)
+	if disturbance != 0:
+		disturbance = lerp(disturbance,0.0, (delta / pow(disturbance,2.0)) * 0.1)
 	
 	coeff_old_old = coeff_old
 	coeff_old = coeff
@@ -48,6 +54,7 @@ func _process(delta: float) -> void:
 	
 	set_instance_shader_parameter("accel", accel)
 	set_instance_shader_parameter("coeff", coeff)
+	set_instance_shader_parameter("disturbance", disturbance)
 	
 	
 	
