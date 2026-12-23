@@ -1,4 +1,6 @@
+MultiMeshInstance3D
+Node3D
+AnimationPlayer
 MeshInstance3D
 WorldEnvironment
 DirectionalLight3D
-Node3D

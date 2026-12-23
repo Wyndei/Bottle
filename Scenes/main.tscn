@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br72pop3a7l0f"]
 
 [ext_resource type="ArrayMesh" uid="uid://dy23tigm1jwud" path="res://Bottle/bottle.obj" id="1_kry3j"]
-[ext_resource type="Material" uid="uid://df0bolxsq44ee" path="res://Materials/blue_bottle.tres" id="3_6bp64"]
+[ext_resource type="Material" uid="uid://cb8yhsngddo2k" path="res://Materials/green_bottle.tres" id="3_6bp64"]
 [ext_resource type="Script" uid="uid://b1rkqr7umojhj" path="res://Bottle/bottle.gd" id="4_6bp64"]
 [ext_resource type="Material" uid="uid://c4a2bl8qc8dou" path="res://Materials/beer_mat.tres" id="4_344ge"]
 [ext_resource type="ArrayMesh" uid="uid://c8d2vx2gtky51" path="res://Bottle/potion.obj" id="5_6bp64"]
@@ -20,10 +20,10 @@ shadow_enabled = true
 environment = ExtResource("5_ynf5e")
 
 [node name="Bottle" type="MeshInstance3D" parent="." unique_id=296326932]
-transform = Transform3D(-0.95594144, -0.014436215, 0.293203, 0.102492444, 0.9195248, 0.3794337, -0.2750846, 0.39276755, -0.87753165, 0.279806, -0.00010740012, -0.025618955)
+transform = Transform3D(-0.95594144, -0.014436221, 0.29320297, 0.15565303, 0.8219032, 0.5479489, -0.24889441, 0.5694451, -0.7834437, 0.279806, -0.00010740012, 0.11864962)
 cast_shadow = 0
 instance_shader_parameters/accel = Vector2(0, 0)
-instance_shader_parameters/coeff = Vector2(-0.08610897, 4.234023e-06)
+instance_shader_parameters/coeff = Vector2(0.40368506, -0.11227784)
 instance_shader_parameters/disturbance = 0.0
 mesh = ExtResource("1_kry3j")
 surface_material_override/0 = ExtResource("3_6bp64")
@@ -34,10 +34,10 @@ spring_constant = 200.0
 reaction = 5.0
 
 [node name="Potion" type="MeshInstance3D" parent="." unique_id=902108459]
-transform = Transform3D(-0.28313315, -0.009130135, -0.9590372, -0.032987013, 0.9994552, 0.00022371112, 0.9585133, 0.031699028, -0.28328013, 0.050989196, -0.039225914, 0.008413777)
+transform = Transform3D(0.8391888, 0, -0.54384, 0, 0.9999993, 0, 0.54384017, 0, 0.8391889, 0, 0, 0)
 cast_shadow = 0
 instance_shader_parameters/accel = Vector2(0, 0)
-instance_shader_parameters/coeff = Vector2(1.30598725e-14, -1.0619905e-15)
+instance_shader_parameters/coeff = Vector2(5.34e-43, 5.34e-43)
 instance_shader_parameters/disturbance = 0.0
 mesh = ExtResource("5_6bp64")
 surface_material_override/0 = ExtResource("7_6bp64")
